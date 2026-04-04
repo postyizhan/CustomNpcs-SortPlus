@@ -2,9 +2,7 @@
   "required": true,
   "package": "com.github.postyizhan.customnpcs_sortplus.mixins",
   "compatibilityLevel": "JAVA_8",
-  "mixins": [
-    "MixinContainerNPCBankInterface"
-  ],
+  "mixins": [],
   "client": [
     "MixinGuiNPCBankChest"
   ],

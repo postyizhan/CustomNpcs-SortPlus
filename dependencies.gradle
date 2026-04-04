@@ -34,5 +34,5 @@
  * For more details, see https://docs.gradle.org/8.0.1/userguide/java_library_plugin.html#sec:java_library_configurations_graph
  */
 dependencies {
-    devOnlyNonPublishable(rfg.deobf(project.files("libs/CustomNPCs_1.7.10d(29oct17).jar")))
+    devOnlyNonPublishable(rfg.deobf(project.files("libs/CustomNPC-Plus-1.11.1.jar")))
 }

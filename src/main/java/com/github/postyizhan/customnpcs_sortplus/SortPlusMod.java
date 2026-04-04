@@ -37,4 +37,3 @@ public class SortPlusMod {
         snw.registerMessage(SortBankHandler.class, SortBankMessage.class, 0, Side.SERVER);
     }
 }
-

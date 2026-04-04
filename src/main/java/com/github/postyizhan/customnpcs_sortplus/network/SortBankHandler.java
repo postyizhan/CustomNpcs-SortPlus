@@ -53,11 +53,11 @@ public class SortBankHandler implements IMessageHandler<SortBankMessage, IMessag
 
         // Sort first by registry name then metadata — O(n log n),
         // ensures identical items are adjacent for the linear merge below.
-        items.sort(
-            Comparator.comparing((ItemStack s) -> {
-                Object name = Item.itemRegistry.getNameForObject(s.getItem());
-                return name != null ? name.toString() : "";
-            }).thenComparingInt(s -> s.getItemDamage()));
+        items.sort(Comparator.comparing((ItemStack s) -> {
+            Object name = Item.itemRegistry.getNameForObject(s.getItem());
+            return name != null ? name.toString() : "";
+        })
+            .thenComparingInt(s -> s.getItemDamage()));
 
         // Linear merge: same-type items are now adjacent, so one forward pass suffices — O(n).
         List<ItemStack> merged = new ArrayList<>();

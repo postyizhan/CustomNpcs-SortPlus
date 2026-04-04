@@ -1,0 +1,24 @@
+// addon.gradle — 修复 runClient/runServer classpath 顺序
+// CustomNPC-Plus 在其 jar 内捆绑了旧版 Mixin，在 Gradle classpath 中排在 UniMixins 之前，
+// 导致 UniMixins 检测到错误的 Mixin 实现并抛出 Error。
+// 解决方案：重排 classpath，确保 UniMixins dev jar 在 CustomNPC-Plus deobf jar 之前。
+def fixMixinClasspathOrder(task) {
+    task.doFirst {
+        def cp = task.classpath.toList()
+        def unimixins = cp.find { it.name.contains("unimixins") }
+        if (unimixins != null) {
+            cp.remove(unimixins)
+            cp.add(0, unimixins)
+            task.classpath = files(cp)
+        }
+    }
+}
+
+afterEvaluate {
+    if (tasks.findByName("runClient")) {
+        fixMixinClasspathOrder(tasks.runClient)
+    }
+    if (tasks.findByName("runServer")) {
+        fixMixinClasspathOrder(tasks.runServer)
+    }
+}
