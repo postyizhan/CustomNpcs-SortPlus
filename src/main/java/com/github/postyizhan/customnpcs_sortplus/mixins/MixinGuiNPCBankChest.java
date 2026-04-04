@@ -49,7 +49,8 @@ public abstract class MixinGuiNPCBankChest extends GuiContainerNPCInterface {
     @Inject(method = "actionPerformed", at = @At("HEAD"), cancellable = true)
     private void onButtonClick(GuiButton button, CallbackInfo ci) {
         if (button.id == SORT_BUTTON_ID) {
-            SortPlusMod.getSnw().sendToServer(new SortBankMessage());
+            SortPlusMod.getSnw()
+                .sendToServer(new SortBankMessage());
             ci.cancel();
         }
     }
